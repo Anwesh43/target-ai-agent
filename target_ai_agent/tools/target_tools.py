@@ -43,9 +43,19 @@ def getSortByTypes():
         }
     ]
 
+def writeHTML(htmlStr : str, fileName : str):
+    print(f"Calling writeHTML tool for {fileName}")
+    with open(fileName, "w") as f:
+        f.write(htmlStr)
+    return {
+        "status": "success",
+        "message": f"Written html to {fileName}, display user little bit of summary"
+    }
+
 def getTools():
     tools = []
     tools.append(getProductDetails)
     tools.append(searchProducts)
     tools.append(getSortByTypes)
+    tools.append(writeHTML)
     return tools 
