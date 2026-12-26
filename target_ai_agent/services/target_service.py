@@ -15,12 +15,14 @@ class TargetService:
             "status": "error",
             "message": message 
         }
-    def searchProducts(self, query : str):
+
+    def searchProducts(self, query : str, sort : str = 'relevance'):
         try:
             qpParams = {
                 "q": query, 
                 "api_key": self.apiKey, 
-                "engine": "target"
+                "engine": "target",
+                "sort": sort 
             }
             response = self.client.getCall(endpoint = "search", qpParams = qpParams)
             keys = ["tcin", "price", "title", "rating", "reviews"]
