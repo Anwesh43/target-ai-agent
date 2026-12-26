@@ -43,3 +43,9 @@ def getSortByTypes():
         }
     ]
 
+def getTools():
+    tools = []
+    tools.append(getProductDetails)
+    tools.append(searchProducts)
+    tools.append(getSortByTypes)
+    return tools 
